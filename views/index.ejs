@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Movie Watchlist App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav>
+  <h2>🎬 Movie Watchlist App</h2>
+
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/add">Add Movie</a>
+  </div>
+</nav>
+
+<h1>My Watchlist</h1>
+
+<form method="GET" action="/" class="search-form">
+
+  <input
+    type="text"
+    name="search"
+    placeholder="Search movies..."
+    value="<%= search %>"
+  >
+
+  <select name="status">
+    <option value="">All Movies</option>
+
+    <option
+      value="Want to Watch"
+      <%= status === "Want to Watch" ? "selected" : "" %>>
+      Want to Watch
+    </option>
+
+    <option
+      value="Watched"
+      <%= status === "Watched" ? "selected" : "" %>>
+      Watched
+    </option>
+  </select>
+
+  <button type="submit">Search / Filter</button>
+
+</form>
+
+<a class="add-btn" href="/add">+ Add Movie</a>
+
+<div class="movies-container">
+
+<% movies.forEach(function(movie) { %>
+
+  <div class="movie-card">
+
+    <h2><%= movie.title %></h2>
+
+    <p><b>Genre:</b> <%= movie.genre %></p>
+
+    <p><b>Year:</b> <%= movie.year %></p>
+
+    <p><b>Rating:</b> ⭐ <%= movie.rating %>/5</p>
+
+    <p><b>Status:</b> <%= movie.status %></p>
+
+    <div class="buttons">
+
+      <a class="edit-btn" href="/edit/<%= movie.id %>">
+        Edit
+      </a>
+
+      <form
+        method="POST"
+        action="/delete/<%= movie.id %>"
+        class="delete-form"
+      >
+        <button type="submit">Delete</button>
+      </form>
+
+    </div>
+
+  </div>
+
+<% }) %>
+
+</div>
+
+</body>
+</html>

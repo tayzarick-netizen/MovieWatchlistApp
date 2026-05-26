@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Movie</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <nav>
+    <h2>🎬 Movie Watchlist App</h2>
+    <a href="/">Home</a>
+    <a href="/add">Add Movie</a>
+  </nav>
+
+  <h1>Add New Movie</h1>
+
+  <form method="POST" action="/add" class="movie-form">
+    <label>Movie Title:</label>
+    <input type="text" name="title" required>
+
+    <label>Genre:</label>
+    <input type="text" name="genre" required>
+
+    <label>Release Year:</label>
+    <input type="text" name="year" required>
+
+    <label>Rating:</label>
+    <select name="rating" required>
+      <option value="1">1 Star</option>
+      <option value="2">2 Stars</option>
+      <option value="3">3 Stars</option>
+      <option value="4">4 Stars</option>
+      <option value="5">5 Stars</option>
+    </select>
+
+    <label>Status:</label>
+    <select name="status" required>
+      <option value="Want to Watch">Want to Watch</option>
+      <option value="Watched">Watched</option>
+    </select>
+
+    <button type="submit">Add Movie</button>
+    <a href="/">Cancel</a>
+  </form>
+
+</body>
+</html>

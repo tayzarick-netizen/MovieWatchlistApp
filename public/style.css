@@ -1,0 +1,79 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #141414;
+  color: white;
+  margin: 0;
+}
+
+nav {
+  background: black;
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+}
+
+nav h2 {
+  color: #e50914;
+  margin-right: auto;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+.search-form, .movie-form {
+  width: 450px;
+  margin: 25px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input, select, button {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+}
+
+button, .add-btn {
+  background: #e50914;
+  color: white;
+  cursor: pointer;
+}
+
+.add-btn {
+  display: block;
+  width: 160px;
+  margin: 20px auto;
+  padding: 12px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.movies-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 30px;
+}
+
+.movie-card {
+  background: #222;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.edit-btn {
+  color: #46d9ff;
+}
+
+.delete-form {
+  display: inline;
+}
